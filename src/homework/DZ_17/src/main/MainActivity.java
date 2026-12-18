@@ -1,7 +1,12 @@
-package homework.DZ_16.src.main;
+package homework.DZ_17.src.main;
 
 import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -9,6 +14,8 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -22,6 +29,9 @@ import android.text.Editable;
 import android.text.TextWatcher;
 
 public class MainActivity extends Activity {
+    private static final String CHANNEL_ID = "notes_channel";
+    private static final int NOTIFICATION_ID = 1001;
+    private static final int REQUEST_NOTIFICATION_PERMISSION = 100;
     public static final int REQUEST_ADD_NOTE = 1;
     public static final int REQUEST_EDIT_NOTE = 2;
     public static final String EXTRA_NOTE_TITLE = "note_title";
@@ -45,12 +55,15 @@ public class MainActivity extends Activity {
     private View emptyView;
     private TextInputEditText searchInput;
     private FloatingActionButton fabAddNote;
+    private FloatingActionButton fabNotify;
     private int contextMenuPosition = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        createNotificationChannel();
+        ensureNotificationPermission();
 
         notesCount = findViewById(R.id.notes_count);
         emptyView = findViewById(R.id.empty_view);
@@ -59,6 +72,7 @@ public class MainActivity extends Activity {
         }
         searchInput = findViewById(R.id.search_input);
         fabAddNote = findViewById(R.id.fab_add_note);
+        fabNotify = findViewById(R.id.fab_notify);
 
         RecyclerView recyclerView = findViewById(R.id.notes_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -84,18 +98,65 @@ public class MainActivity extends Activity {
             startActivityForResult(intent, REQUEST_ADD_NOTE);
         });
 
-        searchInput.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+        fabNotify.setOnClickListener(v -> notifyNotesSaved());
+    }
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) { }
-
-            @Override
-            public void afterTextChanged(android.text.Editable s) {
-                applyFilter(s == null ? "" : s.toString().trim());
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.notification_channel_name),
+                    NotificationManager.IMPORTANCE_DEFAULT);
+            channel.setDescription(getString(R.string.notification_channel_desc));
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.createNotificationChannel(channel);
             }
-        });
+        }
+    }
+
+    private boolean hasNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+        return true;
+    }
+
+    private void ensureNotificationPermission() {
+        if (hasNotificationPermission()) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestPermissions(
+                    new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                    REQUEST_NOTIFICATION_PERMISSION);
+        }
+    }
+
+    private void notifyNotesSaved() {
+        if (!hasNotificationPermission()) {
+            ensureNotificationPermission();
+            return;
+        }
+        Intent open = new Intent(this, MainActivity.class);
+        PendingIntent contentIntent = PendingIntent.getActivity(
+                this,
+                0,
+                open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        String text = getString(R.string.notification_text, allNotes.size());
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle(getString(R.string.notification_title))
+                .setContentText(text)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setAutoCancel(true)
+                .setContentIntent(contentIntent);
+
+        NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, builder.build());
     }
 
     @Override

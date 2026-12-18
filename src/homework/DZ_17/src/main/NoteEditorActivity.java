@@ -1,4 +1,4 @@
-package homework.DZ_16.src.main;
+package homework.DZ_17.src.main;
 
 import android.app.Activity;
 import android.graphics.Color;

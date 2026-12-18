@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Заметки</string>
 
@@ -40,4 +40,9 @@
     <string name="category_shopping">ПОКУПКИ</string>
     <string name="category_plans">ПЛАНЫ</string>
     <string name="category_work">РАБОТА</string>
+    <string name="notification_channel_name">Заметки</string>
+    <string name="notification_channel_desc">Уведомления о сохранённых заметках</string>
+    <string name="notification_title">Заметка сохранена</string>
+    <string name="notification_text">Всего заметок: %1$d</string>
+    <string name="notify_demo">Проверить уведомление</string>
 </resources>

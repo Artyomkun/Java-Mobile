@@ -1,4 +1,4 @@
-package homework.DZ_16.src.main;
+package homework.DZ_17.src.main;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -13,7 +13,6 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 public class SplashActivity extends Activity {
