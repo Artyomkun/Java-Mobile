@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Дизайн-система: скины и размеры компонентов -->
+    <dimen name="note_spacing">12dp</dimen>
+    <dimen name="screen_margin">24dp</dimen>
+    <dimen name="card_corner">20dp</dimen>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Определенные цвета (согласно Material Theme Builder) ===== -->
+    <color name="brand_green">#58765D</color>
+    <color name="brand_green_dark">#3E5742</color>
+    <color name="brand_green_container">#DCE6DC</color>
+
+    <color name="brand_amber">#B8862F</color>
+    <color name="brand_amber_container">#F6E7CB</color>
+
+    <color name="brand_rose">#A85B5B</color>
+    <color name="brand_rose_container">#F4DEDE</color>
+
+    <color name="brand_blue">#4D6C94</color>
+    <color name="brand_blue_container">#DEE5F0</color>
+
+    <!-- ===== Роли Material 3 ===== -->
+    <color name="md_theme_primary">#58765D</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#DCE6DC</color>
+    <color name="md_theme_onPrimaryContainer">#0B1F12</color>
+
+    <color name="md_theme_secondary">#5C6356</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#DDE5D6</color>
+    <color name="md_theme_onSecondaryContainer">#171D14</color>
+
+    <color name="md_theme_tertiary">#8C5E3B</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#F7DCC7</color>
+    <color name="md_theme_onTertiaryContainer">#261708</color>
+
+    <color name="md_theme_error">#BA1A1A</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#FFDAD6</color>
+    <color name="md_theme_onErrorContainer">#410002</color>
+
+    <color name="md_theme_background">#FBF9F7</color>
+    <color name="md_theme_onBackground">#1C1B1F</color>
+    <color name="md_theme_surface">#FBF9F7</color>
+    <color name="md_theme_onSurface">#1C1B1F</color>
+    <color name="md_theme_surfaceVariant">#E2E0DC</color>
+    <color name="md_theme_onSurfaceVariant">#44464B</color>
+    <color name="md_theme_outline">#75757C</color>
+    <color name="md_theme_outlineVariant">#C6C6CC</color>
+    <color name="md_theme_inverseSurface">#313033</color>
+    <color name="md_theme_inverseOnSurface">#F4EFF4</color>
+    <color name="md_theme_inversePrimary">#B5CDB6</color>
+
+    <!-- ===== Псевдонимы, используемые в разметке ===== -->
+    <color name="screen_background">@color/md_theme_background</color>
+    <color name="text_primary">@color/md_theme_onSurface</color>
+    <color name="text_secondary">@color/md_theme_onSurfaceVariant</color>
+    <color name="accent">@color/md_theme_primary</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Цвета карточек-заметок (тонкие оттенки поверх фона) -->
+    <color name="note_white">#FFFFFF</color>
+    <color name="note_peach">#FFF4E6</color>
+    <color name="note_mint">#E6F2EA</color>
+    <color name="note_lavender">#EFEAF6</color>
+    <color name="note_sky">#E6EDF7</color>
+</resources>
