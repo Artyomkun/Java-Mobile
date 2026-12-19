@@ -46,5 +46,6 @@
     <string name="notification_text">Всего заметок: %1$d</string>
     <string name="notify_demo">Проверить уведомление</string>
     <string name="error_title">Ошибка</string>
-    <string name="notification_permission_denied">Разрешение на показ уведомлений не предоставлено</string>
+    <string name="notification_permission_denied">Разрешение на показ уведомлений не предоставлено</string>    <string name="note_added">Заметка добавлена</string>
+    <string name="note_updated">Заметка обновлена</string>
 </resources>

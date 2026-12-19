@@ -4,9 +4,7 @@ import android.content.Context;
 import homework.DZ_17.src.main.model.Note;
 import java.util.List;
 
-/** MVP-презентер: связывает View и Repository, держит текущий запрос. */
 public class NotesPresenterImpl implements NotesPresenter {
-
     private final NotesView view;
     private final NotesRepository repository;
     private String currentQuery = "";
@@ -26,12 +24,7 @@ public class NotesPresenterImpl implements NotesPresenter {
 
     @Override
     public void addNote(String title, String body, int color) {
-        Note note = new Note(
-                title.isEmpty() ? "Без названия" : title,
-                body,
-                "ЛИЧНОЕ",
-                "",
-                color);
+        Note note = new Note(title.isEmpty() ? "Без названия" : title, body, "ЛИЧНОЕ", "", color);
         repository.add(note);
         load(currentQuery);
     }
@@ -62,7 +55,5 @@ public class NotesPresenterImpl implements NotesPresenter {
     }
 
     @Override
-    public void detach() {
-        // В учебной версии нет состояния, которое нужно сбрасывать.
-    }
+    public void detach() {}
 }

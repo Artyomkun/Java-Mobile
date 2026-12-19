@@ -25,6 +25,10 @@
             android:name=".MainActivity"
             android:exported="false"
             android:theme="@style/Theme.NotesSplash" />
+        <activity
+            android:name=".NoteEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.NotesSplash" />
     </application>
 
 </manifest>

@@ -16,14 +16,10 @@ import homework.DZ_17.src.main.model.Note;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Хранилище и канал уведомлений. Для учебного проекта данные живут в памяти. */
 public class NotesRepository {
-
     private static final String TAG = "NotesRepository";
-
     public static final String CHANNEL_ID = "notes_channel";
     public static final int NOTIFICATION_ID = 1001;
-
     private final List<Note> notes = new ArrayList<>();
     private final Context context;
 
@@ -69,9 +65,7 @@ public class NotesRepository {
         List<Note> result = new ArrayList<>();
         String lower = query == null ? "" : query.toLowerCase();
         for (Note note : notes) {
-            if (lower.isEmpty()
-                    || note.getTitle().toLowerCase().contains(lower)
-                    || note.getBody().toLowerCase().contains(lower)) {
+            if (lower.isEmpty() || note.getTitle().toLowerCase().contains(lower) || note.getBody().toLowerCase().contains(lower)) {
                 result.add(note);
             }
         }
@@ -84,10 +78,7 @@ public class NotesRepository {
 
     public void createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID,
-                    context.getString(R.string.notification_channel_name),
-                    NotificationManager.IMPORTANCE_DEFAULT);
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, context.getString(R.string.notification_channel_name), NotificationManager.IMPORTANCE_DEFAULT);
             channel.setDescription(context.getString(R.string.notification_channel_desc));
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) {
@@ -98,35 +89,20 @@ public class NotesRepository {
 
     public boolean hasPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                    == PackageManager.PERMISSION_GRANTED;
+            return context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
         }
         return true;
     }
 
     public void notifySaved(int total) {
         if (!hasPermission()) {
-            Log.w(TAG, "Notification id=" + NOTIFICATION_ID
-                    + " skipped: POST_NOTIFICATIONS permission not granted");
+            Log.w(TAG, "Notification id=" + NOTIFICATION_ID + " skipped: POST_NOTIFICATIONS permission not granted");
             return;
         }
         Intent open = new Intent(context, MainActivity.class);
-        PendingIntent contentIntent = PendingIntent.getActivity(
-                context,
-                0,
-                open,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-
+        PendingIntent contentIntent = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = context.getString(R.string.notification_text, total);
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_note)
-                .setContentTitle(context.getString(R.string.notification_title))
-                .setContentText(text)
-                .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .setAutoCancel(true)
-                .setContentIntent(contentIntent);
-
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID).setSmallIcon(R.drawable.ic_note).setContentTitle(context.getString(R.string.notification_title)).setContentText(text).setStyle(new NotificationCompat.BigTextStyle().bigText(text)).setPriority(NotificationCompat.PRIORITY_DEFAULT).setAutoCancel(true).setContentIntent(contentIntent);
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, builder.build());
         Log.d(TAG, "Notification shown: id=" + NOTIFICATION_ID + ", total notes=" + total);
     }

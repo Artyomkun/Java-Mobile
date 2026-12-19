@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   Главный экран.
   Материал: MaterialToolbar/заголовок, TextInputLayout с поиском (Filled),
@@ -69,7 +69,8 @@
             android:clipToPadding="false"
             android:paddingStart="24dp"
             android:paddingEnd="24dp"
-            android:paddingBottom="88dp" />
+            android:paddingBottom="88dp"
+            android:layoutAnimation="@anim/layout_animation_fade_in" />
 
         <LinearLayout
             android:id="@+id/empty_view"
@@ -119,6 +120,7 @@
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab_notify"
+            android:animation="@anim/fab_open"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"

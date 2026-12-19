@@ -15,20 +15,16 @@ import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
 import homework.DZ_17.src.main.R;
 import homework.DZ_17.src.main.model.Note;
 import homework.DZ_17.src.main.presenter.NotesPresenter;
@@ -37,21 +33,15 @@ import homework.DZ_17.src.main.presenter.NotesRepository;
 import homework.DZ_17.src.main.presenter.NotesView;
 import homework.DZ_17.src.main.view.NoteAdapter;
 
-/**
- * View слоя MVP: только отрисовка и передача действий в презентер.
- * Никакой логики списка/фильтра/уведомлений здесь нет.
- */
 public class MainActivity extends Activity implements NotesView {
-
     public static final int REQUEST_ADD_NOTE = 1;
     public static final int REQUEST_EDIT_NOTE = 2;
-
     private static final int[] CARD_COLORS = {
-            0xFFFFFFFF,
-            0xFFFFF4E6,
-            0xFFE6F2EA,
-            0xFFEFEAF6,
-            0xFFE6EDF7
+        0xFFFFFFFF,
+        0xFFFFF4E6,
+        0xFFE6F2EA,
+        0xFFEFEAF6,
+        0xFFE6EDF7
     };
 
     private NotesPresenter presenter;
@@ -80,7 +70,7 @@ public class MainActivity extends Activity implements NotesView {
         searchInput = findViewById(R.id.search_input);
         fabAddNote = findViewById(R.id.fab_add_note);
         fabNotify = findViewById(R.id.fab_notify);
-
+        fabNotify.setVisibility(View.VISIBLE);
         RecyclerView recyclerView = findViewById(R.id.notes_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new NoteAdapter(position -> contextMenuPosition = position);
@@ -102,7 +92,10 @@ public class MainActivity extends Activity implements NotesView {
         });
 
         fabAddNote.setOnClickListener(v -> openEditor(null, -1));
-        fabNotify.setOnClickListener(v -> requestNotificationPermission());
+        fabNotify.setOnClickListener(v -> {
+            v.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.fab_rotate));
+            requestNotificationPermission();
+        });
 
         presenter.load("");
     }
@@ -129,8 +122,7 @@ public class MainActivity extends Activity implements NotesView {
                 ((TextView) emptyView).setText(hasQuery ? R.string.search_empty : R.string.empty_notes);
             }
         }
-        notesCount.setText(getResources().getQuantityString(
-                R.plurals.notes_count, matchedCount, matchedCount));
+        notesCount.setText(getResources().getQuantityString(R.plurals.notes_count, matchedCount, matchedCount));
     }
 
     @Override
@@ -140,11 +132,11 @@ public class MainActivity extends Activity implements NotesView {
 
     @Override
     public void showError(String message) {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.error_title)
-                .setMessage(message)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        new AlertDialog.Builder(this).setTitle(R.string.error_title).setMessage(message).setPositiveButton(android.R.string.ok, null).show();
+    }
+
+    private void showToast(int messageRes) {
+        android.widget.Toast.makeText(this, messageRes, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     private void openEditor(Note existing, long id) {
@@ -155,8 +147,7 @@ public class MainActivity extends Activity implements NotesView {
             intent.putExtra(NoteEditorActivity.EXTRA_ID, id);
             intent.putExtra(NoteEditorActivity.EXTRA_COLOR, existing.getColor());
         } else {
-            intent.putExtra(NoteEditorActivity.EXTRA_COLOR,
-                    CARD_COLORS[repository.count() % CARD_COLORS.length]);
+            intent.putExtra(NoteEditorActivity.EXTRA_COLOR, CARD_COLORS[repository.count() % CARD_COLORS.length]);
         }
         startActivityForResult(intent, existing == null ? REQUEST_ADD_NOTE : REQUEST_EDIT_NOTE);
     }
@@ -174,25 +165,23 @@ public class MainActivity extends Activity implements NotesView {
 
         if (requestCode == REQUEST_ADD_NOTE) {
             presenter.addNote(title == null ? "" : title, body == null ? "" : body, color);
+            showToast(R.string.note_added);
         } else if (requestCode == REQUEST_EDIT_NOTE && id != -1L) {
             presenter.updateNote(id, title == null ? "" : title, body == null ? "" : body, color);
+            showToast(R.string.note_updated);
         }
     }
 
     private void requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                    REQUEST_POST_NOTIFICATIONS);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_POST_NOTIFICATIONS);
         } else {
             presenter.notifySaved();
         }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-            @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_POST_NOTIFICATIONS) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
