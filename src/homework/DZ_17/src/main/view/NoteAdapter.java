@@ -1,33 +1,57 @@
-package homework.DZ_17.src.main;
+package homework.DZ_17.src.main.view;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.card.MaterialCardView;
+
 import java.util.ArrayList;
 import java.util.List;
 
+import homework.DZ_17.src.main.R;
+import homework.DZ_17.src.main.model.Note;
 
+/**
+ * Адаптер списка: только отображение, никакой логики.
+ * Долгое нажатие (контекстное меню) отдаётся наружу через интерфейс.
+ */
 public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder> {
-    private final List<Note> notes = new ArrayList<>();
-    private MainActivity mainActivity;
 
-    public void setMainActivity(MainActivity activity) {
-        this.mainActivity = activity;
+    public interface OnNoteLongClickListener {
+        void onNoteLongClick(int position);
     }
 
-    public void setNotes(List<Note> newNotes) {
+    private final List<Note> notes = new ArrayList<>();
+    private final OnNoteLongClickListener listener;
+
+    public NoteAdapter(OnNoteLongClickListener listener) {
+        this.listener = listener;
+    }
+
+    private final java.util.List<Note> current = new ArrayList<>();
+
+    public java.util.List<Note> getCurrentList() {
+        return notes;
+    }
+
+    public void submit(List<Note> newNotes) {
         notes.clear();
-        notes.addAll(newNotes);
+        if (newNotes != null) {
+            notes.addAll(newNotes);
+        }
         notifyDataSetChanged();
     }
 
     @NonNull
     @Override
     public NoteViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_note, parent, false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_note, parent, false);
         return new NoteViewHolder(view);
     }
 
@@ -41,8 +65,8 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
         holder.card.setCardBackgroundColor(note.getColor());
 
         holder.itemView.setOnLongClickListener(v -> {
-            if (mainActivity != null) {
-                mainActivity.setContextMenuPosition(holder.getBindingAdapterPosition());
+            if (listener != null) {
+                listener.onNoteLongClick(holder.getBindingAdapterPosition());
             }
             return true;
         });
@@ -54,7 +78,7 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
     }
 
     static class NoteViewHolder extends RecyclerView.ViewHolder {
-        final com.google.android.material.card.MaterialCardView card;
+        final MaterialCardView card;
         final TextView title;
         final TextView body;
         final TextView category;
