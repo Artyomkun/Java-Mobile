@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Заметки</string>
+
+    <!-- Заголовки -->
+    <string name="collection_label">МОЯ КОЛЛЕКЦИЯ</string>
+    <string name="avatar_initials">АК</string>
+    <string name="notes_title">Заметки</string>
+    <string name="notes_count_initial">0 заметок</string>
+    <string name="add_note">Новая заметка</string>
+    <string name="search_hint">Поиск по заметкам</string>
+    <string name="new_note">Новая заметка</string>
+    <string name="edit_note">Редактировать заметку</string>
+    <string name="note_title_hint">Название</string>
+    <string name="note_body_hint">О чём хотите запомнить?</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+        <string name="edit">Изменить</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_note_title">Удалить заметку?</string>
+    <string name="delete_note_message">Заметку «%1$s» будет удалено.</string>
+    <string name="untitled_note">Без названия</string>
+    <string name="empty_note">В этой заметке пока нет текста.</string>
+    <string name="notes_saved">Заметка сохранена</string>
+    <string name="note_deleted">Заметка удалена</string>
+    <string name="empty_notes">Заметок пока нет</string>
+    <string name="empty_notes_hint">Нажмите «+» внизу справа, чтобы добавить первую заметку</string>
+    <string name="search_empty">Ничего не найдено</string>
+    <string name="search_empty_hint">Попробуйте изменить запрос</string>
+
+    <plurals name="notes_count">
+        <item quantity="one">%1$d заметка</item>
+        <item quantity="few">%1$d заметки</item>
+        <item quantity="many">%1$d заметок</item>
+        <item quantity="other">%1$d заметки</item>
+    </plurals>
+
+    <!-- Категории заметок -->
+    <string name="category_personal">ЛИЧНОЕ</string>
+    <string name="category_shopping">ПОКУПКИ</string>
+    <string name="category_plans">ПЛАНЫ</string>
+    <string name="category_work">РАБОТА</string>
+</resources>
